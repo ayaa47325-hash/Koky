@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا كريم! ❤️</title>
+    <style>
+        @import url('https://googleapis.com');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            color: #4a1525;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #c9184a;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* 1. عداد العمر */
+        #countdown {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #a11d33;
+            line-height: 1.8;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* 2. الجوابات المقفولة */
+        .letters-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            background: #ff758f;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+            background: #ff4d6d;
+        }
+
+        .letter-content {
+            display: none;
+            background: #fff0f3;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 5px solid #ff4d6d;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        /* 3. القلوب المفاجئة */
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .heart-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+        }
+
+        .heart {
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+            user-select: none;
+        }
+
+        .heart.grow {
+            transform: scale(1.8);
+        }
+
+        .heart-text {
+            display: none;
+            font-size: 1rem;
+            color: #c9184a;
+            font-weight: bold;
+            margin-top: 15px;
+            word-wrap: break-word;
+        }
+
+        /* 4. سؤال الاختيار والزر الهارب */
+        .quiz-container {
+            position: relative;
+            height: 180px;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #correctBtn {
+            background-color: #2a9d8f;
+            color: white;
+            box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4);
+        }
+
+        #correctBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #runBtn {
+            background-color: #e76f51;
+            color: white;
+            position: absolute;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الجزء الأول: عداد عمر كريم -->
+    <div class="section">
+        <h1>كل سنة وأنت طيب يا كريم كراميلة 🎉 </h1>
+        <h2>عمرك بالظبط دلوقتي:</h2>
+        <div id="countdown">جاري حساب عمرك بالثواني...</div>
+    </div>
+
+    <!-- الجزء الثاني: الجوابات المقفولة -->
+    <div class="section">
+        <h2>عندي ليك كام جواب مقفول.. افتحهم ✉️</h2>
+        <div class="letters-container">
+            <div>
+                <div class="envelope" onclick="toggleLetter('letter1')">الجواب الأول ✉️</div>
+                <div id="letter1" class="letter-content">كل ثانية معاك هي أحلى وقت في حياتي، ربنا يخليك ليا يا أحن كريم في الدنيا! ❤️</div>
+            </div>
+            <div>
+                <div class="envelope" onclick="toggleLetter('letter2')">الجواب الثاني ✉️</div>
+                <div id="letter2" class="letter-content">وجودك في الدنيا مخلّيها جميلة، وعيد ميلادك هو أجمل يوم في السنة كلها! ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الجزء الثالث: القلوب التي تكبر -->
+    <div class="section">
+        <h2>دوس على القلوب دي وشوف إيه هيطلعلك 💖</h2>
+        <div class="hearts-container">
+            <div class="heart-box">
+                <div class="heart" onclick="growHeart(this, 'text1')">❤️</div>
+                <div id="text1" class="heart-text">بحبك أوي!</div>
+            </div>
+            <div class="heart-box">
+                <div class="heart" onclick="growHeart(this, 'text2')">💖</div>
+                <div id="text2" class="heart-text">أنت دنيتي كلها!</div>
+            </div>
+            <div class="heart-box">
+                <div class="heart" onclick="growHeart(this, 'text3')">💘</div>
+                <div id="text3" class="heart-text">يا روح قلبي!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الجزء الرابع: السؤال والزر الهارب -->
+    <div class="section">
+        <h2>سؤال مهم جداً وجاوب الصراحة! 🤔</h2>
+        <p style="font-size: 1.2rem; font-weight: bold;">أنا أحلى ولا هيفاء وهبي؟</p>
+        <div class="quiz-container" id="quizContainer">
+            <button class="btn" id="correctBtn" onclick="winQuiz()">أنتِ طبعاً يا روحي 😍</button>
+            <button class="btn" id="runBtn" onmouseover="escapeButton()" onclick="escapeButton()">هيفاء وهبي 🏃‍♂️</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. كود حساب العداد التنازلي / التصاعدي للعمر بدقة
+        const birthDate = new Date("2004-05-30T00:00:00");
+
+        function updateAge() {
+            const now = new Date();
+            const diffTime = now - birthDate;
+
+            // حسابات دقيقة للمظهر
+            const ageInSeconds = Math.floor(diffTime / 1000);
+            const ageInMinutes = Math.floor(ageInSeconds / 60);
+            const ageInHours = Math.floor(ageInMinutes / 60);
+            const ageInDays = Math.floor(ageInHours / 24);
+
+            // حساب السنوات، الشهور والأيام بدقة
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let months = now.getMonth() - birthDate.getMonth();
+            let days = now.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += previousMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // الحسابات المتبقية للوقت الحالي داخل اليوم
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            document.getElementById("countdown").innerHTML = `
+                <span>${years} سنة، و ${months} شهر، و ${days} يوم</span><br>
+                <span>و ${hours} ساعة، و ${minutes} دقيقة، و ${seconds} ثانية ✨</span>
+            `;
+        }
+        setInterval(updateAge, 1000);
+        updateAge();
+
+        // 2. كود فتح الجوابات المقفولة
+        function toggleLetter(id) {
+            const letter = document.getElementById(id);
+            if (letter.style.display === "block") {
+                letter.style.display = "none";
+            } else {
+                letter.style.display = "block";
+            }
+        }
+
+        // 3. كود تكبير القلب وإظهار الكلام الحلو
+        function growHeart(heartElement, textId) {
+            heartElement.classList.toggle("grow");
+            const text = document.getElementById(textId);
+            if (text.style.display === "block") {
+                text.style.display = "none";
+            } else {
+                text.style.display = "block";
+            }
+        }
+
+        // 4. كود الزر الهارب (هيفاء وهبي)
+        const runBtn = document.getElementById("runBtn");
+        const container = document.getElementById("quizContainer");
+
+        // ضبط مكان الزر المبدئي ليكون بجانب الآخر
+        runBtn.style.top = "30px";
+        runBtn.style.left = "30px";
+
+        function escapeButton() {
+            // حساب أبعاد منطقة الحركة المتاحة بأمان داخل الصندوق الخاص بالسؤال
+            const containerWidth = container.clientWidth;
+            const containerHeight = container.clientHeight;
+
+            const btnWidth = runBtn.clientWidth;
+            const btnHeight = runBtn.clientHeight;
+
+            // توليد إحداثيات عشوائية جديدة للزر ليتحرك في نطاق الصندوق فقط
+            const randomX = Math.floor(Math.random() * (containerWidth - btnWidth));
+            const randomY = Math.floor(Math.random() * (containerHeight - btnHeight));
+
+            runBtn.style.left = randomX + "px";
+            runBtn.style.top = randomY + "px";
+        }
+
+        // مكافأة عند اختيار الإجابة الصحيحة
+        function winQuiz() {
+            alert(" شاطر يا كيمو.. الإجابة صحيحة! أحبك موت ❤️😘");
+        }
+    </script>
+</body>
+</html>
